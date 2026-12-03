@@ -17,6 +17,7 @@
     probe.on('error', function () { start(); });
 
     var started = false;
+    var lastError = null;   // kept for debugging; TizenTube's service is optional (casting only)
     function start() {
         if (started) return;
         started = true;
@@ -25,7 +26,12 @@
             var body = '';
             res.setEncoding('utf8');
             res.on('data', function (c) { body += c; });
-            res.on('end', function () { (0, eval)(body); });
+            res.on('end', function () {
+                // TizenBrew runs a module's service inside try/catch; do the same, or an error
+                // thrown here (outside TizenBrew's try) kills the whole service process, and
+                // every module service with it (TV Stats included).
+                try { (0, eval)(body); } catch (e) { lastError = String(e && e.stack || e); }
+            });
         }).on('error', function () {});
     }
 })();
