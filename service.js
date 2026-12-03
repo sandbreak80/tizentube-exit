@@ -1,0 +1,31 @@
+/*
+ * Runs TizenTube's own service (casting from the phone app, on :8085), unchanged and always its
+ * latest release. TizenBrew runs module services in one process, so if TizenTube's original
+ * module already started it this session, leave that copy alone: a second one would fail to
+ * bind :8085 and could take the whole service process (and every other module service) down.
+ */
+(function () {
+    'use strict';
+    var net = require('net');
+    var https = require('https');
+    var URL = 'https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/service.js';
+
+    var probe = net.connect({ host: '127.0.0.1', port: 8085 });
+    probe.setTimeout(2000);
+    probe.on('connect', function () { probe.destroy(); });   // already running
+    probe.on('timeout', function () { probe.destroy(); start(); });
+    probe.on('error', function () { start(); });
+
+    var started = false;
+    function start() {
+        if (started) return;
+        started = true;
+        https.get(URL, function (res) {
+            if (res.statusCode !== 200) { res.resume(); return; }
+            var body = '';
+            res.setEncoding('utf8');
+            res.on('data', function (c) { body += c; });
+            res.on('end', function () { (0, eval)(body); });
+        }).on('error', function () {});
+    }
+})();
