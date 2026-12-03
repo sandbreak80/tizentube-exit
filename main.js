@@ -26,6 +26,9 @@
         if (xhr.status !== 200) throw new Error('HTTP ' + xhr.status);
         (0, eval)(xhr.responseText);
     } catch (e) {
-        alert('Failed to load TizenTube (' + e.message + '). Relaunch TizenBrew to try again.');
+        // TizenBrew evaluates module scripts through the debugger, which swallows exceptions;
+        // TizenTube can throw at startup on Tizen 3.0 (MutationObserver on a node that isn't
+        // there yet) after its hooks are in place. Match that: log it, never block with an alert.
+        if (window.console) console.error('tizentube-exit: TizenTube threw', e);
     }
 })();
