@@ -1,11 +1,12 @@
 {
   "name": "tizentube-exit",
   "appName": "YouTube",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "TizenBrew module: TizenTube (ad-free YouTube) plus a way out. YouTube's own Exit returns to TizenBrew's module list instead of doing nothing.",
   "packageType": "mods",
   "websiteURL": "https://youtube.com/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8085%2Fdial%2Fapps%2FYouTube",
   "main": "main.js",
+  "evaluateScriptOnDocumentStart": true,
   "serviceFile": "service.js",
   "keys": [
     "MediaPlayPause",

@@ -1,5 +1,7 @@
 /*
- * Injected by TizenBrew into each page this module opens. ES5 only (Tizen 3.0 is Chromium 47).
+ * Injected by TizenBrew at the start of every page this module opens (evaluateScriptOnDocumentStart,
+ * so the exit hook is always in place before YouTube's own scripts run, even on the first launch
+ * after TizenBrew's service starts). ES5 only (Tizen 3.0 is Chromium 47).
  * 1. YouTube's own Exit (Back on the home screen, then Exit) calls window.close, which does
  *    nothing inside TizenBrew. Here it goes back to TizenBrew's module list in the same
  *    session instead, so nothing is killed and TizenBrew's services keep running.
